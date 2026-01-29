@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Website Security Check</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <div class="header">
+    <img src="icon.png" class="icon" />
+    <div>
+      <h2>Website Security Check</h2>
+      <p class="subtitle">Real-time phishing detection</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Current Website Status</h3>
+    <p id="status" class="status">Checking...</p>
+    <p id="confidence" class="confidence"></p>
+  </div>
+
+  <div class="reason">
+    <b>Why this result?</b>
+    <p id="reasonText">—</p>
+  </div>
+
+  <button id="recheck">Re-Check Website</button>
+
+  <p class="footer">
+    ⚠️ This tool assists users. Always verify before entering sensitive data.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

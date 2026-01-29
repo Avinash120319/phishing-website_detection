@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Warning</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff5f5;
+      color: #2d2d2d;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 80px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 30px;
+      border-top: 8px solid #d32f2f;
+    }
+
+    h1 {
+      color: #d32f2f;
+      margin-bottom: 10px;
+    }
+
+    .site {
+      font-size: 18px;
+      margin: 15px 0;
+      word-break: break-all;
+    }
+
+    .confidence {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .msg {
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .back {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .continue {
+      background: #d32f2f;
+      color: white;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚠️ Suspicious Website Detected</h1>
+
+    <div class="site">
+      <strong>Website:</strong>
+      <span id="site"></span>
+    </div>
+
+    <div class="confidence">
+      Risk Confidence: <span id="confidence"></span>%
+    </div>
+
+    <div class="msg">
+      This website appears to be potentially dangerous and may attempt to steal
+      sensitive information such as passwords, banking details, or personal data.
+      <br><br>
+      It is recommended that you <strong>do NOT continue</strong>.
+    </div>
+
+    <div class="actions">
+      <button class="back" id="goBack">🔙 Go Back (Recommended)</button>
+      <button class="continue" id="continue">⚠️ Continue Anyway</button>
+    </div>
+
+    <div class="footer">
+      Detected by Phishing Detection System (ML + Security Rules)
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const url = params.get("url") || "Unknown";
+    const confidence = params.get("confidence") || "High";
+
+    document.getElementById("site").textContent = url;
+    document.getElementById("confidence").textContent = confidence;
+
+    document.getElementById("goBack").onclick = () => {
+      history.back();
+    };
+
+    document.getElementById("continue").onclick = () => {
+      window.location.href = url;
+    };
+  </script>
+</body>
+</html>
